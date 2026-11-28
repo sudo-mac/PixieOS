@@ -22,6 +22,7 @@
     vault-backup.enable = true; # hourly copy of the 3 vaults to e-Garage/Backups/Vaults
     ebay-sync.enable = true; # hourly eBay numbers into LifeVault + OurVault (~/Projects/ebay-sync)
     plaid-sync.enable = true; # daily bank/card transactions via Plaid into LifeVault + e-Garage (~/Projects/plaid-sync)
+    sf6-sync.enable = true; # hourly SF6 stats from Buckler into LifeVault (~/Projects/sf6-sync)
     ssd.enable = true;
 
     gaming = {

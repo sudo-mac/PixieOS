@@ -15,6 +15,7 @@
     ./blockboard.nix
     ./ebay-sync.nix
     ./plaid-sync.nix
+    ./sf6-sync.nix
     ./vault-backup.nix
     ./audio.nix
     ./graphics.nix
