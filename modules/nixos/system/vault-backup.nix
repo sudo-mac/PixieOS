@@ -6,11 +6,13 @@
 }:
 with lib;
 let
-  # The three Obsidian vaults live on alienix; the e-Garage drive only holds backups.
+  # The three vaults (Claude's notebook since Dec 1, 2026) and the dashboards' daily database
+  # copies live on alienix; the e-Garage drive only holds backups.
   vaults = {
-    LifeVault = "/home/dex/LifeVault"; # Matthew's own
-    OurVault = "/home/dex/OurVault"; # shared with Ashley (Syncthing)
-    AshleyVault = "/home/dex/AshleyVault"; # Ashley's own (Syncthing)
+    LifeVault = "/home/dex/LifeVault";
+    OurVault = "/home/dex/OurVault"; # also synced to Ashley's PC (Syncthing)
+    AshleyVault = "/home/dex/AshleyVault"; # also synced to Ashley's PC (Syncthing)
+    Dashboards = "/home/dex/Projects/home-dashboards/data/backups"; # one consistent copy of home.db per day
   };
   dest = "/mnt/e-Garage/Backups/Vaults";
 
@@ -48,7 +50,7 @@ let
 in
 {
   options.alienix.system.vault-backup.enable =
-    mkEnableOption "Back up the three vaults to the e-Garage drive";
+    mkEnableOption "Back up the three vaults and the dashboards' database to the e-Garage drive";
 
   # Copies LifeVault, OurVault and AshleyVault to e-Garage/Backups/Vaults/<vault>/:
   #   current/                 an hourly mirror
@@ -56,7 +58,7 @@ in
   # Runs hourly and whenever the drive gets mounted; skips quietly when it's out.
   config = mkIf config.alienix.system.vault-backup.enable {
     systemd.services.vault-backup = {
-      description = "Back up the Obsidian vaults to the e-Garage drive";
+      description = "Back up the vaults and the dashboards' database to the e-Garage drive";
       after = [ "mnt-e\\x2dGarage.mount" ];
       wantedBy = [ "mnt-e\\x2dGarage.mount" ]; # also run right after the drive is plugged in
       serviceConfig = {

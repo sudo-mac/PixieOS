@@ -6,37 +6,36 @@
 }:
 with lib;
 let
-  fontDir = "${pkgs.nerd-fonts.jetbrains-mono}/share/fonts/truetype/NerdFonts/JetBrainsMono";
-
-  # One web server per vault, all from one codebase (~/Projects/vault-dashboards,
-  # `run.py --site <name>`). Each page re-reads the vault, so edits in Obsidian
-  # show up straight away, and it restarts itself when its code changes. It only
-  # answers home-network IPs. Each one can edit its own vault (tick, add, full
-  # note editing, new/rename/move/archive/trash) and nothing else.
-  code = "/home/dex/Projects/vault-dashboards/run.py";
+  # The three home dashboards, from one app (~/Projects/home-dashboards, `run.py --site <name>`).
+  # Since Dec 1, 2026 they keep their own data in a SQLite database
+  # (~/Projects/home-dashboards/data/home.db) and no longer read the Obsidian vaults.
+  # Live numbers come from the eBay, Plaid and SF6 syncs' JSON feeds (~/.config/*-sync/feed.json).
+  # They only answer home-network IPs. Each can change the shared database and nothing else.
+  dir = "/home/dex/Projects/home-dashboards";
   mkDashboard =
     {
       description,
       site,
-      vault,
       port,
     }:
     {
       inherit description;
       wantedBy = [ "multi-user.target" ];
       after = [ "network.target" ];
+      path = [ pkgs.git ]; # the System tab lists the latest /etc/nixos commits
       environment.PYTHONDONTWRITEBYTECODE = "1";
       serviceConfig = {
         User = "dex";
         Group = "users";
-        ExecStart = "${pkgs.python3}/bin/python3 ${code} --site ${site} --vault ${vault} --port ${toString port} --font-dir ${fontDir}";
+        WorkingDirectory = dir;
+        ExecStart = "${pkgs.python3}/bin/python3 -I ${dir}/run.py --site ${site} --port ${toString port}";
         Restart = "always";
         RestartSec = 5;
 
-        # Read-only everywhere, except its own vault.
+        # Read-only everywhere, except the dashboards' own data folder.
         ProtectSystem = "strict";
         ProtectHome = "read-only";
-        ReadWritePaths = [ vault ];
+        ReadWritePaths = [ "${dir}/data" ];
         PrivateTmp = true;
         NoNewPrivileges = true;
       };
@@ -44,24 +43,21 @@ let
 in
 {
   options = {
-    alienix.system.vault-dashboard.enable = mkEnableOption "Enable Mashley's Dashboard (OurVault, port 8088)";
-    alienix.system.lifevault-dashboard.enable = mkEnableOption "Enable the LifeVault dashboard (port 8090)";
-    alienix.system.ashley-dashboard.enable = mkEnableOption "Enable Ashley's dashboard (AshleyVault, port 8092)";
+    alienix.system.vault-dashboard.enable = mkEnableOption "Enable Mashley's Dashboard (the TV, port 8088)";
+    alienix.system.lifevault-dashboard.enable = mkEnableOption "Enable Matthew's dashboard (port 8090)";
+    alienix.system.ashley-dashboard.enable = mkEnableOption "Enable Ashley's dashboard (port 8092)";
   };
 
-  # Web views of the three vaults, for any browser on the home network:
-  #   Mashley's Dashboard: OurVault, shared with Ashley. Neon (Cybergirl), made for the TV.
-  #     http://alienix:8088
-  #   LifeVault: Matthew's own vault (~/LifeVault). Kimberly theme, tablet first.
-  #     http://alienix:8090
-  #   Ashley's Dashboard: Ashley's own vault (~/AshleyVault). Soft light/dark look. No lock.
-  #     http://alienix:8092
+  # For any browser on the home network:
+  #   Matthew's dashboard: calm, made for the tablet.    http://alienix:8090
+  #   Mashley's Dashboard: neon, made for the TV remote. http://alienix:8088
+  #   Ashley's dashboard: soft, no lock.                 http://alienix:8092
+  # (The option and service names are the old ones, kept so nothing else has to change.)
   config = mkMerge [
     (mkIf config.alienix.system.vault-dashboard.enable {
       systemd.services.vault-dashboard = mkDashboard {
-        description = "Mashley's Dashboard (OurVault)";
+        description = "Mashley's Dashboard";
         site = "mashley";
-        vault = "/home/dex/OurVault";
         port = 8088;
       };
       networking.firewall.allowedTCPPorts = [ 8088 ];
@@ -69,9 +65,8 @@ in
 
     (mkIf config.alienix.system.lifevault-dashboard.enable {
       systemd.services.lifevault-dashboard = mkDashboard {
-        description = "LifeVault dashboard";
+        description = "Matthew's dashboard";
         site = "lifevault";
-        vault = "/home/dex/LifeVault";
         port = 8090;
       };
       networking.firewall.allowedTCPPorts = [ 8090 ];
@@ -79,9 +74,8 @@ in
 
     (mkIf config.alienix.system.ashley-dashboard.enable {
       systemd.services.ashley-dashboard = mkDashboard {
-        description = "Ashley's dashboard (AshleyVault)";
+        description = "Ashley's dashboard";
         site = "ashley";
-        vault = "/home/dex/AshleyVault";
         port = 8092;
       };
       networking.firewall.allowedTCPPorts = [ 8092 ];
