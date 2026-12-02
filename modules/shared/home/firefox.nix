@@ -19,10 +19,15 @@ with lib;
           default = {
             isDefault = true;
             name = "default";
+            # Dark everywhere (Dec 1, 2026). Both themes (kimberly, cybergirl) are dark.
+            # 0 = dark, 1 = light, 2 = follow the system. These used to be 1, which told
+            # every website "I prefer light", so sites with a dark mode still showed light.
             settings = {
-              "browser.theme.content-theme" = 1;
-              "browser.theme.toolbar-theme" = 1;
-              "ui.systemUsesDarkTheme" = 1;
+              "browser.theme.content-theme" = 0; # what websites are told (prefers-color-scheme)
+              "browser.theme.toolbar-theme" = 0; # the browser's own toolbars and menus
+              "layout.css.prefers-color-scheme.content-override" = 0; # same, the setting Settings > General > Website appearance writes
+              "ui.systemUsesDarkTheme" = 1; # treat the desktop as dark even if the portal says nothing
+              # LibreWolf's resistFingerprinting stays on (Matthew, Dec 2, 2026: more private).
             };
 
             bookmarks = {
@@ -111,19 +116,24 @@ with lib;
       stylix.targets.librewolf.profileNames = [ "default" ];
     })
 
+    # The default browser. On alienix "Firefox" is LibreWolf (programs.librewolf above), whose
+    # launcher is librewolf.desktop. This used to name firefox.desktop, which doesn't exist here,
+    # so links opened from other apps (Discord, VSCodium, the terminal) had no browser to go to.
     (mkIf (config.alienix.home.firefox.enable && pkgs.stdenv.hostPlatform.isLinux) {
       xdg.mimeApps = {
         enable = true;
         defaultApplications = {
-          "text/html" = [ "firefox.desktop" ];
-          "application/xhtml+xml" = [ "firefox.desktop" ];
-          "application/x-www-browser" = [ "firefox.desktop" ];
-          "x-scheme-handler/http" = [ "firefox.desktop" ];
-          "x-scheme-handler/https" = [ "firefox.desktop" ];
-          "x-scheme-handler/about" = [ "firefox.desktop" ];
-          "x-scheme-handler/unknown" = [ "firefox.desktop" ];
+          "text/html" = [ "librewolf.desktop" ];
+          "application/xhtml+xml" = [ "librewolf.desktop" ];
+          "application/x-www-browser" = [ "librewolf.desktop" ];
+          "x-scheme-handler/http" = [ "librewolf.desktop" ];
+          "x-scheme-handler/https" = [ "librewolf.desktop" ];
+          "x-scheme-handler/about" = [ "librewolf.desktop" ];
+          "x-scheme-handler/unknown" = [ "librewolf.desktop" ];
         };
       };
+      # For terminal programs that read $BROWSER instead of asking xdg-open.
+      home.sessionVariables.BROWSER = "librewolf";
     })
   ];
 }
