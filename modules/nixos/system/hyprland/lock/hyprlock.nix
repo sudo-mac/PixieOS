@@ -62,7 +62,7 @@ in
           # "170" here means 170px above true center, not below.
           (
             {
-              text = "<b>$TIME</b>";
+              text = "<b>$TIME12</b>";
               position = "0, 170";
               halign = "center";
               valign = "center";

@@ -230,6 +230,8 @@ in
         # rejects the hyphen, so the clock was logging "Could not parse system
         # locale en-US" once a minute for the whole time the greeter was up.
         widget.clock.locale = "en_US";
+        # 12-hour clock with AM/PM (Matthew, Dec 5, 2026), e.g. "Sat 8:30 PM".
+        widget.clock.format = "%a %-I:%M %p";
       };
     };
   };
