@@ -13,6 +13,7 @@ let
     OurVault = "/home/dex/OurVault"; # also synced to Ashley's PC (Syncthing)
     AshleyVault = "/home/dex/AshleyVault"; # also synced to Ashley's PC (Syncthing)
     Dashboards = "/home/dex/Projects/home-dashboards/data/backups"; # one consistent copy of home.db per day
+    Calendar = "/home/dex/.local/share/radicale/collections"; # the shared calendar (Radicale), since Dec 7, 2026
   };
   dest = "/mnt/e-Garage/Backups/Vaults";
 

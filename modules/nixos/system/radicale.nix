@@ -9,7 +9,7 @@ let
   # The shared calendar (Dec 7, 2026): Radicale, an open-source CalDAV server (GPL-3.0). All three dashboards
   # read and write it (~/Projects/home-dashboards/hd/caldav.py), and phones can sync it too: DAVx⁵ + Fossify
   # Calendar on Android (F-Droid), Settings → Calendar → Accounts → Add CalDAV on the iPhone.
-  #   http://alienix:5232   (home network only)
+  #   https://alienix:5232   (home network only; https with alienix's own certificate since Dec 7, 2026)
   # Accounts (htpasswd, bcrypt) are in ~/.config/radicale/users, so they can be set without sudo:
   #   home        the phones' login; Matthew sets its password himself:
   #               nix shell nixpkgs#apacheHttpd -c htpasswd -B ~/.config/radicale/users home
@@ -33,6 +33,11 @@ let
   conf = pkgs.writeText "radicale.conf" ''
     [server]
     hosts = 0.0.0.0:${toString port}, [::]:${toString port}
+    # https (Dec 7, 2026): iPhones won't send a password over plain http. alienix's own home CA
+    # (~/.config/radicale/tls/ca.pem, installed + trusted on each phone) signed this server certificate.
+    ssl = True
+    certificate = ${home}/.config/radicale/tls/cert.pem
+    key = ${home}/.config/radicale/tls/key.pem
 
     [auth]
     type = htpasswd
@@ -48,7 +53,8 @@ let
     filesystem_folder = ${home}/.local/share/radicale/collections
 
     [logging]
-    level = warning
+    # Dec 7, 2026: info while setting up the iPhone; set back to warning after (no comments on a setting line: Radicale rejects them)
+    level = info
   '';
 in
 {

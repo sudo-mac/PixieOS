@@ -21,7 +21,8 @@
     blockboard.enable = true; # Blockboard, my Blocks app (~/Projects/Blockboard): http://alienix:8094
     vault-backup.enable = true; # hourly copy of the 3 vaults to e-Garage/Backups/Vaults
     ebay-sync.enable = true; # hourly eBay numbers into LifeVault + OurVault (~/Projects/ebay-sync)
-    plaid-sync.enable = true; # daily bank/card transactions via Plaid into LifeVault + e-Garage (~/Projects/plaid-sync)
+    plaid-sync.enable = true; # bank/card balances + transactions via Plaid every 2 hours (~/Projects/plaid-sync)
+    radicale.enable = true; # the shared calendar (CalDAV) for the 3 dashboards and our phones: http://alienix:5232
     sf6-sync.enable = true; # hourly SF6 stats from Buckler into LifeVault (~/Projects/sf6-sync)
     ssd.enable = true;
 
