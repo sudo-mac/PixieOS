@@ -17,6 +17,7 @@ let
       description,
       site,
       port,
+      extraRW ? [ ],
     }:
     {
       inherit description;
@@ -35,7 +36,7 @@ let
         # Read-only everywhere, except the dashboards' own data folder.
         ProtectSystem = "strict";
         ProtectHome = "read-only";
-        ReadWritePaths = [ "${dir}/data" ];
+        ReadWritePaths = [ "${dir}/data" ] ++ extraRW;
         PrivateTmp = true;
         NoNewPrivileges = true;
       };
@@ -77,6 +78,8 @@ in
         description = "Ashley's dashboard";
         site = "ashley";
         port = 8092;
+        # Dec 7, 2026: her own Plaid account (keys + banks), connected from her dashboard's Bank card.
+        extraRW = [ "-/home/dex/.config/plaid-sync-ashley" ];
       };
       networking.firewall.allowedTCPPorts = [ 8092 ];
     })
