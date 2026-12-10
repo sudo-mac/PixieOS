@@ -47,12 +47,14 @@ in
     alienix.system.vault-dashboard.enable = mkEnableOption "Enable Mashley's Dashboard (the TV, port 8088)";
     alienix.system.lifevault-dashboard.enable = mkEnableOption "Enable Matthew's dashboard (port 8090)";
     alienix.system.ashley-dashboard.enable = mkEnableOption "Enable Ashley's dashboard (port 8092)";
+    alienix.system.fighting-dashboard.enable = mkEnableOption "Enable the Fighting dashboard (port 8096)";
   };
 
   # For any browser on the home network:
   #   Matthew's dashboard: calm, made for the tablet.    http://alienix:8090
   #   Mashley's Dashboard: neon, made for the TV remote. http://alienix:8088
   #   Ashley's dashboard: soft, no lock.                 http://alienix:8092
+  #   Fighting: SF6 stats + fighting to-dos (calm).     http://alienix:8096 (off Matthew's dashboard since Dec 9, 2026)
   # (The option and service names are the old ones, kept so nothing else has to change.)
   config = mkMerge [
     (mkIf config.alienix.system.vault-dashboard.enable {
@@ -82,6 +84,15 @@ in
         extraRW = [ "-/home/dex/.config/plaid-sync-ashley" ];
       };
       networking.firewall.allowedTCPPorts = [ 8092 ];
+    })
+
+    (mkIf config.alienix.system.fighting-dashboard.enable {
+      systemd.services.fighting-dashboard = mkDashboard {
+        description = "Fighting dashboard";
+        site = "fighting";
+        port = 8096;
+      };
+      networking.firewall.allowedTCPPorts = [ 8096 ];
     })
   ];
 }
