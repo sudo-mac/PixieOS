@@ -7,7 +7,7 @@ hl.monitor({
 
 hl.monitor({
 	output = "HDMI-A-1",
-	mode = "1360x768@60",
+	mode = "1920x1080@100", -- 24" XEC ES-24X3AL (Dec 12, 2026); if black, try @75
 	position = "1920x0",
 	scale = 1,
 })
