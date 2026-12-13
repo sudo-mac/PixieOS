@@ -39,6 +39,13 @@ in
       hyprlock.enable = true;
     };
 
+    # nixpkgs' programs.hyprlock turns on services.hypridle by itself, but this
+    # config ships no hypridle.conf, so the user service crash-looped at every
+    # login ("No hypridle.conf file found"). There is no auto-lock on purpose:
+    # lock with the wlogout Lock button / hyprlock. To add auto-lock later,
+    # drop the mkForce and give hypridle a config.
+    services.hypridle.enable = lib.mkForce false;
+
     hardware.graphics.enable = true;
 
     # programs.hyprland supplies xdg-desktop-portal-hyprland, which does not

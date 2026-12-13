@@ -38,6 +38,7 @@ let
           # One dated archive per day, kept 30 days.
           archive="${dest}/${name}/${name} $today.tar.gz"
           if [ ! -e "$archive" ]; then
+            rm -f "$archive.part" # a half-written archive from a failed run
             ${pkgs.gnutar}/bin/tar -czf "$archive.part" --exclude .stversions --exclude .stfolder \
               -C "$(dirname "${src}")" "$(basename "${src}")"
             mv "$archive.part" "$archive"
@@ -62,6 +63,9 @@ in
       description = "Back up the vaults and the dashboards' database to the e-Garage drive";
       after = [ "mnt-e\\x2dGarage.mount" ];
       wantedBy = [ "mnt-e\\x2dGarage.mount" ]; # also run right after the drive is plugged in
+      # tar -z runs gzip by name; without it on PATH every archive failed and
+      # set -e stopped the job after the first vault (Nov 27 - Dec 12, 2026).
+      path = [ pkgs.gzip ];
       serviceConfig = {
         Type = "oneshot";
         User = "dex";
