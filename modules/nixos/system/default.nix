@@ -102,6 +102,7 @@
 
   environment.systemPackages = with pkgs; [
     appimage-run
+    ardour # audio recording / editing (DAW)
     bat
     brightnessctl
     curl
@@ -120,6 +121,7 @@
     jq
     kdePackages.ark
     kdePackages.dolphin
+    kdePackages.kdenlive # video editor
     libimobiledevice
     lolcat
     networkmanagerapplet

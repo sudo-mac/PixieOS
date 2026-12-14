@@ -13,6 +13,7 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+    jack.enable = true; # JACK through PipeWire, for Ardour (Dec 14, 2026)
     wireplumber.enable = true;
   };
 
