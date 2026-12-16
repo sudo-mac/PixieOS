@@ -49,6 +49,7 @@ in
       {
         stylix.targets.rofi.enable = false;
         stylix.targets.wayprompt.enable = false;
+        stylix.enableReleaseChecks = false; # same reason as in modules/themes/default.nix
       }
     ];
   }

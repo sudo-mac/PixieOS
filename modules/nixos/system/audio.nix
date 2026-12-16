@@ -13,7 +13,8 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true; # JACK through PipeWire, for Ardour (Dec 14, 2026)
+    # jack.enable removed Dec 15, 2026 (deprecated: it put LD_LIBRARY_PATH on every program).
+    # Ardour gets JACK through the pw-jack wrapper instead (modules/nixos/system/default.nix).
     wireplumber.enable = true;
   };
 

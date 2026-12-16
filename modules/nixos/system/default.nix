@@ -102,7 +102,21 @@
 
   environment.systemPackages = with pkgs; [
     appimage-run
-    ardour # audio recording / editing (DAW)
+    # Ardour (audio recording / editing), started through PipeWire's pw-jack so it gets JACK
+    # without the deprecated services.pipewire.jack.enable (Dec 15, 2026). Every ardour9*
+    # command, and so the app launcher (Exec=ardour9), runs through the wrapper.
+    (symlinkJoin {
+      name = "ardour-pw-jack";
+      paths = [ ardour ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        for f in $out/bin/ardour9*; do
+          target=$(readlink -f "$f")
+          rm "$f"
+          makeWrapper ${pipewire.jack}/bin/pw-jack "$f" --add-flags "$target"
+        done
+      '';
+    })
     bat
     brightnessctl
     curl

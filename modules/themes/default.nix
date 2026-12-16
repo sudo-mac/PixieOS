@@ -34,6 +34,10 @@ in
 
     stylix = {
       enable = true;
+      # Stylix's release check compares its own release (26.11, even on Stylix master as of
+      # Dec 15, 2026) with NixOS / Home Manager (27.05, unstable) and warned on every build.
+      # The flake tracks unstable on purpose, so the check is off (Dec 15, 2026).
+      enableReleaseChecks = false;
       polarity = cfg.active.meta.polarity;
       base16Scheme = cfg.active.palette;
 
