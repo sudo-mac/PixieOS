@@ -35,6 +35,7 @@ hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(lock))
 
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("discord"))
+hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("vesktop")) -- personal Discord account (Dec 15, 2026)
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(pxie))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(pogo))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(screenshot))
