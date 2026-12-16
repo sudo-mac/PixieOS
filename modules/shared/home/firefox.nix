@@ -28,6 +28,10 @@ with lib;
               "layout.css.prefers-color-scheme.content-override" = 0; # same, the setting Settings > General > Website appearance writes
               "ui.systemUsesDarkTheme" = 1; # treat the desktop as dark even if the portal says nothing
               # LibreWolf's resistFingerprinting stays on (Matthew, Dec 2, 2026: more private).
+              # Except on eBay (Dec 14, 2026): fingerprinting protection scrambles what a site reads
+              # back from a canvas, and eBay's photo uploader shrinks photos on a canvas, so every
+              # uploaded photo came out as one solid colour. He's signed in there anyway.
+              "privacy.fingerprintingProtection.granularOverrides" = ''[{"firstPartyDomain":"ebay.com","overrides":"-AllTargets"}]'';
             };
 
             bookmarks = {
