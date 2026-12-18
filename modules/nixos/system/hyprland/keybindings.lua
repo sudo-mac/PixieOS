@@ -12,6 +12,8 @@ local lock = "hyprlock"
 
 local pxie = "kitty zsh -i -c 'pxie; exec zsh'"
 local pogo = "kitty nix develop github:sudo-mac/nix-dev-shells#pogo"
+-- Claude Code in a kitty window running zsh; when Claude exits the window stays as a normal zsh prompt (Dec 18, 2026)
+local claude = "kitty zsh -i -c 'claude; exec zsh'"
 -- Region screenshot, to the clipboard and to a dated file. hyprland already
 -- runs `exec` through a shell, so this is a plain script rather than a nested
 -- `sh -c '...'`. Cancelling slurp exits cleanly instead of handing grim an
@@ -29,7 +31,9 @@ grim -g "$geom" "$file" && wl-copy < "$file" &&
 
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("chromium")) -- Chromium (Dec 18, 2026)
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(editor))
+hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd(claude)) -- Claude Code session (Dec 18, 2026)
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(lock))
